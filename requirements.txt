@@ -1,0 +1,10 @@
+numpy
+pandas
+pyyaml
+pyarrow
+scipy
+scikit-learn
+matplotlib
+seaborn
+torch
+pytest
