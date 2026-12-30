@@ -1,0 +1,25 @@
+# Reproducibility configuration. Finalize TODO/null values before experiments.
+reproducibility:
+  seed: 42
+  deterministic: true
+data:
+  datasets: [V2V4Real, OPV2V]
+  raw_dir: data/raw
+  processed_dir: data/processed
+  splits_file: data/processed/splits.json
+temporal:
+  # TODO: freeze units, alignment tolerance, observation window, prediction horizon.
+  alignment_tolerance: null
+  observation_window: null
+  prediction_horizon: null
+splits:
+  # TODO: set ratios; split by scene to prevent leakage.
+  train: null
+  validation: null
+  calibration: null
+  test: null
+  group_by: scene_id
+paths:
+  drive_root: null
+  checkpoint_dir: null
+  results_dir: results
