@@ -1,25 +1,26 @@
-# Reproducibility configuration. Finalize TODO/null values before experiments.
-reproducibility:
-  seed: 42
-  deterministic: true
-data:
-  datasets: [V2V4Real, OPV2V]
-  raw_dir: data/raw
-  processed_dir: data/processed
-  splits_file: data/processed/splits.json
-temporal:
-  # TODO: freeze units, alignment tolerance, observation window, prediction horizon.
-  alignment_tolerance: null
-  observation_window: null
-  prediction_horizon: null
+seed: 42
+drive_root: "/content/drive/MyDrive/sc_ncf_shared"
+datasets:
+  v2v4real:
+    obs_sec: 2.0
+    pred_sec: 3.0
+    target_classes: ["vehicle"]
+  opv2v:
+    obs_sec: 2.0
+    pred_sec: 3.0
+    target_classes: ["vehicle"]
 splits:
-  # TODO: set ratios; split by scene to prevent leakage.
-  train: null
-  validation: null
-  calibration: null
-  test: null
-  group_by: scene_id
-paths:
-  drive_root: null
-  checkpoint_dir: null
-  results_dir: results
+  train_marginal: 0.50
+  copula_train_diag: 0.20
+  val: 0.15
+  test: 0.15
+  splits_file: "splits.json"
+copula:
+  nu_min: 2.1
+  lambda_reg: 1.0e-3
+  quadrature_points: 401
+  sigma_pad: 6.0
+eval:
+  coverage_levels: [0.90, 0.95]
+  failure_thresholds_m: [1.0, 2.0, 3.0, 4.0]
+  bootstrap_iters: 1000
