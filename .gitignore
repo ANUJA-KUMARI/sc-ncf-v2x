@@ -1,22 +1,37 @@
-data/raw/
-data/processed/
-*.parquet
-*.pq
+# Python / notebooks
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
 .venv/
 venv/
-.env
-checkpoints/
-models/
+
+# Large datasets & binary artifacts (keep on Google Drive)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.pcd
+*.bin
+*.zip
+*.tar
+*.tar.gz
+*.parquet
+*.h5
+*.hdf5
+*.npz
+*.npy
+
+# Model weights & temporary logs
 *.pt
 *.pth
 *.ckpt
-*.log
-.ipynb_checkpoints/
+wandb/
+mlruns/
+
+# Secrets & OS junk
+.env
+*.key
+*.pem
 .DS_Store
 Thumbs.db
-.vscode/
