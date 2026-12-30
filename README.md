@@ -1,37 +1,30 @@
-# SC-NCF-V2X
+# SC-NCF: Scene-Conditioned Neural Copula Fusion
 
-Research codebase for dependence-aware uncertainty and failure-risk estimation
-in cooperative vehicle perception (V2X).
+Modular codebase for calibrating and fusing cooperative V2X trajectory forecasts
+under scene-dependent cross-sender error dependence (IJCNN 2027 target).
 
-## Structure
-- `configs/`: reproducibility and experiment settings.
-- `data/`: V2V4Real / OPV2V extraction rules; local data are gitignored.
-- `src/data/`: Phase 1 parsing, alignment, occlusion, and scene splits.
-- `src/marginals/`: Phase 2 Gaussian/Student-t predictors and recalibration.
-- `src/diagnostics/`: Phase 3 residual dependence and bootstrap intervals.
-- `src/copula/`, `src/fusion/`: Phase 4 copula modeling and risk fusion.
-- `src/eval/`: Phase 5 evaluation metrics and plots.
-- `notebooks/`: thin Colab wrappers importing implementation from `src/`.
-- `tests/`: numerical and modeling unit tests.
-- `results/`: paper figures and summary tables.
+## Storage rule
+- **GitHub:** code in `src/`, configs, thin Colab runners, tests, and summary CSVs.
+- **Shared Google Drive (`sc_ncf_shared/`):** extracted Parquet datasets,
+  `splits.json`, checkpoints (`.pt`), and raw logs.
 
-## Setup
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+## Frozen artifact schema
+Expected `predictions.parquet` columns:
 
-Finalize TODO/null fields in `configs/config.yaml` before experiments. Record
-dataset versions, extraction rules, temporal windows, and split ratios. Split
-by scene to avoid leakage.
+`dataset, split, scene_id, frame_id, target_id, sender_id, n_senders, coord, horizon_t, y_true, y_mu, y_sigma, y_nu, d_i, rel_angle_ij, occ_ratio_i, traffic_density`
 
-## Pipeline
-1. Extract and align V2V4Real / OPV2V.
-2. Train and recalibrate marginal predictors.
-3. Diagnose residual dependence and estimate scene-bootstrap intervals.
-4. Fit static and SC-NCF neural copulas; fuse joint failure risk.
-5. Evaluate coverage, sharpness, NLL, ADE, FDE, and MR.
+## Team workflow
+- **Person A (`feat/data-marginals`):** `src/data/`, `src/marginals/`, external anchors.
+- **Person B (`feat/copula-eval`):** `src/diagnostics/`, `src/copula/`,
+  `src/fusion/`, `src/eval/`, `tests/`.
+- Do not push raw data, model weights, or unstripped large notebook outputs to `main`.
+- Keep notebooks thin: implementation belongs in importable `src/` modules.
 
-This is a structural scaffold: implementation is intentionally left for the
-corresponding `src/` modules rather than fabricated placeholder algorithms.
+## Quick start in Colab
+1. Mount Google Drive at `/content/drive`.
+2. Clone this repository and install `requirements.txt`.
+3. Add the repository root to `sys.path` and import modules, e.g.
+   `from src.copula import ...`.
+
+Shared Drive root configured in `configs/config.yaml`:
+`/content/drive/MyDrive/sc_ncf_shared`.
